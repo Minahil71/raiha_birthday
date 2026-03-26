@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+    <button onclick="window.location.href='home.html'" class="backBtn">← Go Back</button>
+
+<style>
+.backBtn{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff4da6,#ff99cc);
+color:white;
+font-family:Comic Sans MS;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 10px #ff4da6, 0 0 20px #ff99cc;
+transition:0.3s;
+}
+
+/* hover glow boost 😏 */
+.backBtn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px hotpink, 0 0 40px deeppink;
+}
+
+/* click press effect */
+.backBtn:active{
+transform:scale(0.95);
+}
+</style>
+<head>
+<title>Bunny  Catch Game 💖🐰</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background: linear-gradient(to right,#ffe6f0,#fff5fa);
+font-family: Comic Sans MS;
+text-align:center;
+transition: transform 0.3s;
+}
+
+/* shake effect */
+.shake{
+animation: shake 0.4s linear;
+}
+
+@keyframes shake{
+0%{transform:translate(0,0)}
+25%{transform:translate(8px,-5px)}
+50%{transform:translate(-8px,5px)}
+75%{transform:translate(5px,5px)}
+100%{transform:translate(0,0)}
+}
+
+/* zoom win */
+.zoom{
+transform: scale(1.2);
+transition: transform 0.6s;
+}
+
+/* hearts background */
+.heart{
+position:absolute;
+top:-50px;
+color:#ff4da6;
+animation: fall linear infinite;
+font-size:18px;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* cursor hearts */
+.cursorHeart{
+position:fixed;
+font-size:16px;
+color:pink;
+pointer-events:none;
+animation: float 1s linear forwards;
+}
+
+@keyframes float{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-80px);opacity:0;}
+}
+
+/* box */
+.box{
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:25px 35px;
+border-radius:30px;
+box-shadow:0 0 30px hotpink;
+animation: floatBox 3s infinite;
+}
+
+@keyframes floatBox{
+0%{transform:translate(-50%,0)}
+50%{transform:translate(-50%,-12px)}
+100%{transform:translate(-50%,0)}
+}
+
+h2{color:#ff4da6;}
+
+#score{
+color:#d1006c;
+font-size:20px;
+}
+
+#msg{
+color:#ff1493;
+font-size:18px;
+}
+
+/* bunny */
+.bunny{
+position:absolute;
+font-size:70px;
+cursor:pointer;
+filter: drop-shadow(0 0 10px hotpink);
+transition:0.2s;
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:35px;
+border-radius:30px;
+box-shadow:0 0 40px deeppink;
+display:none;
+z-index:5;
+animation: glow 1s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 20px pink;}
+to{box-shadow:0 0 60px hotpink;}
+}
+
+.popup button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:pink;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>🐰 Catch the Bunny… or accept your aging fate 😏</h2>
+<div id="msg">Still young? or just one year older? 😌💅</div>
+<div id="score">Score: 0</div>
+</div>
+
+<div class="bunny" id="bunny">🐰</div>
+
+<div class="popup" id="popup">
+<p>
+WOW 😭💖 you actually caught the bunny!!  
+But also… congrats on being ONE YEAR OLDER 😏🎂  
+Aging but make it cute 🐰✨
+</p>
+<button onclick="closePop()">ok fine 😭💖</button>
+</div>
+
+<script>
+
+let score = 0;
+let bunny = document.getElementById("bunny");
+
+/* floating hearts background */
+function createHearts(){
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+}
+
+/* cursor hearts */
+document.addEventListener("mousemove",(e)=>{
+let h=document.createElement("div");
+h.className="cursorHeart";
+h.innerHTML="💖";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),1000);
+});
+
+/* bunny movement */
+function moveBunny(){
+let x = Math.random()*(window.innerWidth-100);
+let y = Math.random()*(window.innerHeight-150);
+
+bunny.style.left = x + "px";
+bunny.style.top = y + "px";
+}
+
+/* teasing messages */
+let msgs = [
+"still young? or already upgraded to 'older version' 😏",
+"wow running after bunny at this age? impressive 😭",
+"aging but make it aesthetic 💅",
+"bunny faster than your youth fr 💀",
+"one year older loading… 🐰🎂"
+];
+
+setInterval(()=>{
+document.getElementById("msg").innerText =
+msgs[Math.floor(Math.random()*msgs.length)];
+},2000);
+
+/* click bunny */
+bunny.onclick = function(){
+
+score++;
+document.getElementById("score").innerText = "Score: " + score;
+
+/* shake screen */
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),400);
+
+/* heart burst */
+for(let i=0;i<10;i++){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.style.position="absolute";
+h.style.left=bunny.style.left;
+h.style.top=bunny.style.top;
+h.style.fontSize="20px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1500);
+}
+
+/* WIN */
+if(score >= 5){
+
+document.body.classList.add("zoom");
+
+document.getElementById("popup").style.display="block";
+
+/* strong shake on win */
+for(let i=0;i<5;i++){
+setTimeout(()=>{
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),300);
+}, i*200);
+}
+
+}
+}
+
+/* close popup */
+function closePop(){
+document.getElementById("popup").style.display="none";
+}
+
+/* start */
+window.onload=function(){
+createHearts();
+moveBunny();
+setInterval(moveBunny,800);
+}
+
+</script>
+
+</body>
+</html>

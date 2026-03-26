@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+<meta charset="UTF-8">
+<title>Birthday Wish</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #2b003d, #000010);
+    color: white;
+}
+
+/* ⭐ stars background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+/* 🎈 BALLOONS BACKGROUND */
+.balloons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 35px;
+    height: 45px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+}
+
+/* balloon string */
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: rgba(255,255,255,0.6);
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* random balloon colors + positions */
+.balloon:nth-child(1) { left: 10%; background: #ff4dff; animation-duration: 8s; }
+.balloon:nth-child(2) { left: 25%; background: #00ffff; animation-duration: 10s; }
+.balloon:nth-child(3) { left: 40%; background: #ffcc00; animation-duration: 7s; }
+.balloon:nth-child(4) { left: 60%; background: #ff6666; animation-duration: 9s; }
+.balloon:nth-child(5) { left: 75%; background: #66ff99; animation-duration: 11s; }
+.balloon:nth-child(6) { left: 90%; background: #9966ff; animation-duration: 8.5s; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% { opacity: 0.9; }
+    50% { transform: translateY(-50vh) translateX(20px); }
+    100% {
+        transform: translateY(-110vh) translateX(-20px);
+        opacity: 0;
+    }
+}
+
+/* 🎁 glowing wish box */
+.box {
+    width: 360px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(15px);
+    text-align: center;
+    box-shadow: 0 0 30px #ff00cc;
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+/* floating animation */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* title glow */
+h1 {
+    font-size: 22px;
+    text-shadow: 0 0 15px #ff4dff, 0 0 30px #00ffff;
+}
+
+/* text */
+p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* glow border */
+.box::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #ff00cc, #00ffff, #ffcc00);
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.6;
+    animation: glow 3s infinite;
+}
+
+@keyframes glow {
+    0%,100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* emoji bounce */
+.emoji {
+    font-size: 22px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* 💫 BACK BUTTON (ADDED) */
+.backBtn{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff00cc,#00ffff);
+color:white;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 0 10px #ff00cc, 0 0 20px #00ffff;
+z-index:10;
+transition:0.3s;
+}
+
+.backBtn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #ff00cc, 0 0 40px #00ffff;
+}
+
+.backBtn:active{
+transform:scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💫 BACK BUTTON -->
+<button onclick="window.location.href='home.html'" class="backBtn">← Go Back</button>
+
+<!-- 🎈 balloons -->
+<div class="balloons">
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+</div>
+
+<!-- 💌 wish box -->
+<div class="box">
+
+    <div class="emoji">🎉💖😂</div>
+
+    <h1>Happy Birthday RAIHA🎂🎉💖</h1>
+
+    <p>
+        Just listen its my website so you are only going to hear me out with any bakwas alright!!!! 😭💖
+        From school benches to university chaos…🎀 Its soo beautiful to go throught the journey we have spent together✨...  
+        you somehow survived being my friend till now 😭✨..in which most of my previous frnds couldnt abled to do soo khair💅🌸Honestly, that’s your biggest achievement in life for being my friend this long yah yah you are soo lucky for it 😌💅
+        You're cute (astagfirullah), annoying (absolutetly yes when i remember you pulled out my checkes ever single day soo hard that they still have the pain there 😭😭😭), dramatic (obviously), emotional( means emotionally unstable😁), and sometimes a full-time comedy show (ohh let me correct myself full-time drama film movie altogether🤡)  
+        but still somehow… a best friend material (surprisingly yess) 💀💖
+        May your life be as smooth as your excuses when you don't reply on time 😭📱  
+        May your happiness be as unlimited as your gossip updates and refreshing content creation nowadays is☕😂And may you always stay this weird… because normal you would be boring and unreal😌✨
+        🎀 Stay happy, stay glowing, stay slightly less annoying (optional totally up to uh) 🎀
+        Happy Birthday once again to my school-to-university survivor friend 💖🎉
+    </p>
+
+</div>
+
+</body>
+</html>
